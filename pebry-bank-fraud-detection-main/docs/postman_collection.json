@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "MLOps Minggu 3 - Bank Account Fraud API (Case A)",
+    "_postman_id": "baf-fraud-hgb-week3-collection",
+    "description": "Postman Collection untuk endpoint /predict (Kasus A: fraud-hgb) di VPS Sumopod.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://43.173.34.118"
+    },
+    {
+      "key": "apiKey",
+      "value": "sumopod-mlops-week3-key"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check (GET /health)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Predict - Low Risk Legit Sample (POST /predict)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"income\": 0.6000000000000001,\n  \"name_email_similarity\": 0.9995413394667808,\n  \"prev_address_months_count\": 146,\n  \"current_address_months_count\": 16,\n  \"customer_age\": 30,\n  \"days_since_request\": 0.0102542422981925,\n  \"intended_balcon_amount\": 21.23951610182324,\n  \"payment_type\": \"AA\",\n  \"zip_count_4w\": 602,\n  \"velocity_6h\": 4965.389014719165,\n  \"velocity_24h\": 3685.664498860641,\n  \"velocity_4w\": 4899.978861625326,\n  \"bank_branch_count_8w\": 6,\n  \"date_of_birth_distinct_emails_4w\": 10,\n  \"employment_status\": \"CA\",\n  \"credit_risk_score\": 70,\n  \"email_is_free\": 0,\n  \"housing_status\": \"BC\",\n  \"phone_home_valid\": 1,\n  \"phone_mobile_valid\": 0,\n  \"bank_months_count\": 1,\n  \"has_other_cards\": 1,\n  \"proposed_credit_limit\": 200.0,\n  \"foreign_request\": 0,\n  \"source\": \"INTERNET\",\n  \"session_length_in_minutes\": 14.335198721779596,\n  \"device_os\": \"linux\",\n  \"keep_alive_session\": 0,\n  \"device_distinct_emails_8w\": 1\n}"
+        },
+        "url": "{{baseUrl}}/predict"
+      }
+    },
+    {
+      "name": "Predict - High Risk Fraud Sample (POST /predict)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"income\": 0.9,\n  \"name_email_similarity\": 0.1426837931614009,\n  \"prev_address_months_count\": -1,\n  \"current_address_months_count\": 49,\n  \"customer_age\": 40,\n  \"days_since_request\": 0.0296309415617512,\n  \"intended_balcon_amount\": -1.3927401912224555,\n  \"payment_type\": \"AC\",\n  \"zip_count_4w\": 1644,\n  \"velocity_6h\": 8195.092358218446,\n  \"velocity_24h\": 4381.192939944667,\n  \"velocity_4w\": 4740.851065557205,\n  \"bank_branch_count_8w\": 1,\n  \"date_of_birth_distinct_emails_4w\": 2,\n  \"employment_status\": \"CA\",\n  \"credit_risk_score\": 281,\n  \"email_is_free\": 1,\n  \"housing_status\": \"BA\",\n  \"phone_home_valid\": 0,\n  \"phone_mobile_valid\": 1,\n  \"bank_months_count\": -1,\n  \"has_other_cards\": 0,\n  \"proposed_credit_limit\": 2000.0,\n  \"foreign_request\": 0,\n  \"source\": \"INTERNET\",\n  \"session_length_in_minutes\": 3.1395611419364937,\n  \"device_os\": \"windows\",\n  \"keep_alive_session\": 0,\n  \"device_distinct_emails_8w\": 1\n}"
+        },
+        "url": "{{baseUrl}}/predict"
+      }
+    },
+    {
+      "name": "Predict - Minimal Mandatory Features Only (POST /predict)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"income\": 0.8,\n  \"name_email_similarity\": 0.15,\n  \"customer_age\": 50,\n  \"credit_risk_score\": 260,\n  \"proposed_credit_limit\": 1500.0,\n  \"device_os\": \"windows\"\n}"
+        },
+        "url": "{{baseUrl}}/predict"
+      }
+    },
+    {
+      "name": "Predict - Invalid x-api-key (Expect 401)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "wrong-key"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"income\": 0.8,\n  \"name_email_similarity\": 0.15,\n  \"customer_age\": 50,\n  \"credit_risk_score\": 260,\n  \"proposed_credit_limit\": 1500.0,\n  \"device_os\": \"windows\"\n}"
+        },
+        "url": "{{baseUrl}}/predict"
+      }
+    }
+  ]
+}
